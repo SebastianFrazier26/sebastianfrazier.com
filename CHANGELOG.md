@@ -16,6 +16,52 @@
   loosy-goose, the batter and fielder for the fan-sentiment post. The home card's second line is
   "Projects, as walkable pixel-art worlds.", so the name is not said twice.
 - `robots.txt`: allows crawling and points at the blog's sitemap.
+## 2026-12-21 (world pages: touch help, tab titles, write-up links, a not-found page)
+
+- On a phone or tablet the world page's help line now gives the tap controls ("Tap to walk · tap
+  a cabin or arch to go in · tap a file's arch to leave it") instead of keyboard keys.
+- Unknown addresses get a not-found page in the map's style with a link back to the map, served
+  with a real 404 status. Before, the server sent a bare 404 and the app showed the map.
+- The world page's tab title names the world being shown (for example "loosy-goose · Sebastian
+  Frazier"), following the visitor as they walk between the shelf and a world. Screen readers
+  get a main region and a heading for the world; nothing visible changes.
+- The fan-sentiment and loosy-goose worlds link to their blog posts: a "Read the write-up" link
+  in the bar while inside them, and a link on their cabin cards on the shelf.
+- loosy-goose post: a short note under the long-rally chart says its lines end at the last
+  checkpoint's accuracy, while the final scoreboard gives the average over all three checkpoints
+  (0.710 and 0.595 against the chart's 0.680 and 0.529).
+## 2026-12-21 (blog: chart labels that ran off the screen)
+
+- Fan-sentiment post, "Does the cheering help him hit?": on phones the second lane's label
+  ("Batting average · −0.009") ran past the right edge. It now reads "AVG · −0.009" on narrow
+  screens, as the league chart already does.
+- Loosy-goose post, "Every trick shot hit the net": between about 640 and 940px wide (tablets,
+  small laptop windows) the row labels ran off the left edge. They now stack above their lane
+  until the side column is wide enough.
+- Loosy-goose post, "Keep the rally going": the line labels ("Model summarises itself 0.529")
+  were cut off at the right edge below about 1100px wide. The chart leaves room for them.
+- Both posts now have a main landmark (their root is `<main>`), so screen readers can jump
+  straight to the content. Nothing changes visually.
+## 2026-12-21 (deploys run the dependency audit)
+
+- Every deploy (push, manual and scheduled) now runs `pnpm audit --audit-level=high`, the same
+  check CI runs on pull requests, and stops before building if it fails. Before, the scheduled
+  deploy skipped it and kept shipping while `main`'s own audit was failing. Nothing on the site
+  changes.
+## 2026-12-17 (dependency audit: tar 8, vite 8.4, @cabn/cli 0.2.3)
+
+- `pnpm audit --audit-level=high` passes again. It had started failing on advisories published
+  since 2026-11-23: one critical in `vite` (GHSA-p4f5-76q4-ffq7, fixed in 8.3.7) and 22 high in
+  `tar`, nearly all fixed only in 8.0.0. Nothing visible on the site changes.
+  - `tar` 7.5.22 -> 8.1.9. Version 8 is a new API, so the tarball extract in
+    `scripts/lib/github.ts` now hands the download to `tar.extract({ input })` instead of piping
+    into `tar.x()`. Same rules as before: files and directories only, excludes never written, the
+    same three caps. The extract is split out as `extractTarball` and has its first tests
+    (`tests/github.test.ts`).
+  - `vite` 8.3.5 -> 8.4.4, `@cabn/cli` 0.2.2 -> 0.2.3 (its esbuild 0.28 release).
+  - One low advisory remains (esbuild 0.27.7, pulled in by vite itself; GHSA-g7r4-m6w7-qqqr).
+- The `@cabn/blog@0.1.0` release-age exclusion is gone from `pnpm-workspace.yaml`; the version is
+  long past the window.
 
 ## 2026-11-23 (font licences ship with the fonts)
 

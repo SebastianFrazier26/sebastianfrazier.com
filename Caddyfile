@@ -50,7 +50,7 @@
 	# its own title and link-preview tags (scripts/build-blog.ts). feed.xml and
 	# sitemap.xml match {path} as plain files. A blog path with no file is left
 	# to 404, and handle_errors answers it with the SPA shell, which shows the
-	# blog's not-found view. try_files takes no matcher of its own (given one,
+	# blog's not-found view (any other missing page gets the site's). try_files takes no matcher of its own (given one,
 	# it reads it as another file to try and applies to every request, which
 	# turned real 404s into the shell: caught by scripts/check-caddy.ts,
 	# 2026-11-23), hence the handle.
@@ -65,11 +65,16 @@
 		import security_headers
 		header Cache-Control "no-cache"
 
-		@blog_missing {
-			path /blog /blog/*
+		# A missing page (no file extension, or .html) gets the SPA shell with
+		# its 404 status, which renders the site's not-found page or the
+		# blog's. Missing scripts, images and world files stay bare 404s, so a
+		# broken asset never comes back as HTML.
+		@page_missing {
+			path_regexp ^(?:[^.]*|.*\.html)$
+			not path /assets/* /worlds/*
 			expression {err.status_code} == 404
 		}
-		handle @blog_missing {
+		handle @page_missing {
 			rewrite * /index.html
 			file_server {
 				status 404

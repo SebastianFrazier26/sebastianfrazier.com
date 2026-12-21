@@ -16,7 +16,10 @@ export function Shots(): React.ReactElement {
 	const root = useRef<HTMLElement>(null);
 	const box = useRef<HTMLDivElement>(null);
 	const width = useWidth(box, 1000);
-	const narrow = width < 640;
+	// The longest row label needs about 300px; below this width the side
+	// column was narrower than that and the labels ran off the left edge
+	// (tablets), so they stack above their lane instead.
+	const narrow = width < 940;
 	const labelW = narrow ? 0 : Math.min(300, width * 0.32);
 	const rowH = narrow ? 62 : 50;
 	const head = 34;

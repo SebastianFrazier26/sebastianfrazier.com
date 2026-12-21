@@ -69,15 +69,29 @@ interface CabnWorldProps {
 	project: MapProject | null;
 	/** Called when the visitor presses Esc on the shelf. */
 	onLeave: () => void;
+	/** The loaded world's base URL as the visitor moves; null on the shelf. */
+	onWorld: (worldBase: string | null) => void;
 }
 
 export default function CabnWorld({
 	project,
 	onLeave,
+	onWorld,
 }: CabnWorldProps): React.ReactElement {
 	const handleRef = useRef<CabnGameHandle | null>(null);
 	const onLeaveRef = useRef(onLeave);
 	onLeaveRef.current = onLeave;
+	const onWorldRef = useRef(onWorld);
+	onWorldRef.current = onWorld;
+	const unsubscribeRef = useRef<(() => void) | null>(null);
+
+	useEffect(
+		() => () => {
+			unsubscribeRef.current?.();
+			onWorldRef.current(null);
+		},
+		[],
+	);
 
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent): void => {
@@ -95,6 +109,21 @@ export default function CabnWorld({
 		onGameReady: (handle) => {
 			handleRef.current = handle;
 			exposeTestHook(handle);
+			unsubscribeRef.current?.();
+			unsubscribeRef.current = null;
+			if (handle) {
+				// activeWorldBase keeps the last world's value after the visitor
+				// walks back out, so the shelf scene being active decides.
+				const report = (): void => {
+					onWorldRef.current(
+						handle.game.scene.isActive("shelf")
+							? null
+							: handle.store.getState().activeWorldBase,
+					);
+				};
+				unsubscribeRef.current = handle.store.subscribe(report);
+				report();
+			}
 			if (handle && project) bootInto(handle, project);
 		},
 	};

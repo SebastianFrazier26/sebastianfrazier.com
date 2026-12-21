@@ -93,6 +93,12 @@ jobs:
       - name: Lint, typecheck, test
         if: steps.decide.outputs.changed == 'true'
         run: pnpm lint && pnpm typecheck && pnpm test
+      # 2026-12-21 owner ruling: a high or critical advisory blocks every
+      # deploy, scheduled ones included, not only PRs. Before this, scheduled
+      # deploys kept shipping while main's own audit failed.
+      - name: Dependency audit
+        if: steps.decide.outputs.changed == 'true'
+        run: pnpm audit --audit-level=high
       - name: Build worlds from upstream
         if: steps.decide.outputs.changed == 'true'
         env:

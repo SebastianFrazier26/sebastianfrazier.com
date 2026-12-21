@@ -35,7 +35,9 @@ export function Rally(): React.ReactElement {
 	const narrow = width < 640;
 	const H = narrow ? 300 : 360;
 	const left = narrow ? 42 : 56;
-	const right = narrow ? 18 : 190;
+	// Room for the longest end label ("Model summarises itself 0.529"),
+	// which overran a 190px margin and was cut off below 1100px wide.
+	const right = narrow ? 18 : 256;
 	const top = 18;
 	const bottom = H - 40;
 	const x = scaleLinear()
@@ -226,6 +228,9 @@ export function Rally(): React.ReactElement {
 				</Stats>
 			</div>
 			<div className="lg-wrap">
+				<p className="lg-note">
+					{`${COPY.rally.endsNote} ${COPY.rally.names.freeze} ${acc(OPEN_WEIGHT.overall.freeze)}, ${COPY.rally.names.qthresh} ${acc(OPEN_WEIGHT.overall.qthresh)}.`}
+				</p>
 				<DataTable
 					summary="The numbers in this rally"
 					head={["Policy", "50%", "75%", "100%", "Overall", "Context per turn"]}
