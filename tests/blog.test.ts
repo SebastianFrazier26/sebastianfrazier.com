@@ -76,8 +76,10 @@ describe("parseRoute", () => {
 		});
 	});
 
-	it("treats anything else as the map, as before", () => {
-		expect(parseRoute("/blogs", "")).toEqual({ page: "map" });
-		expect(parseRoute("/resume", "")).toEqual({ page: "map" });
+	it("sends any other address to the not-found page", () => {
+		expect(parseRoute("/index.html", "")).toEqual({ page: "map" });
+		expect(parseRoute("/blogs", "")).toEqual({ page: "notFound" });
+		expect(parseRoute("/resume", "")).toEqual({ page: "notFound" });
+		expect(parseRoute("/play/extra", "")).toEqual({ page: "notFound" });
 	});
 });

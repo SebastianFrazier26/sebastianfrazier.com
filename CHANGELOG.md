@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-21 (world pages: touch help, tab titles, write-up links, a not-found page)
+
+- On a phone or tablet the world page's help line now gives the tap controls ("Tap to walk · tap
+  a cabin or arch to go in · tap a file's arch to leave it") instead of keyboard keys.
+- Unknown addresses get a not-found page in the map's style with a link back to the map, served
+  with a real 404 status. Before, the server sent a bare 404 and the app showed the map.
+- The world page's tab title names the world being shown (for example "loosy-goose · Sebastian
+  Frazier"), following the visitor as they walk between the shelf and a world. Screen readers
+  get a main region and a heading for the world; nothing visible changes.
+- The fan-sentiment and loosy-goose worlds link to their blog posts: a "Read the write-up" link
+  in the bar while inside them, and a link on their cabin cards on the shelf.
+- loosy-goose post: a short note under the long-rally chart says its lines end at the last
+  checkpoint's accuracy, while the final scoreboard gives the average over all three checkpoints
+  (0.710 and 0.595 against the chart's 0.680 and 0.529).
 ## 2026-12-21 (blog: chart labels that ran off the screen)
 
 - Fan-sentiment post, "Does the cheering help him hit?": on phones the second lane's label

@@ -80,6 +80,8 @@ export const COPY = {
 		title: "Keep the rally going",
 		body: "So I tried running it all the time. Instead of compacting once the window fills, each chunk of the session is compressed once as it ages out of a recent window, and never touched again. Then I replayed real sessions with only open models anywhere: one answering, another writing and grading the questions. Continuous freeze tracked full context, and full context overflowed the model's window on some checkpoints. Letting the small model summarise itself fell away.",
 		axis: "how far into the session",
+		endsNote:
+			"The lines end at each policy's accuracy at the last checkpoint, the very end of the session. The final scoreboard below gives the average over all three checkpoints instead, which is why its numbers are higher:",
 		fullNote:
 			"Full context is averaged only over the sessions that still fit the model's window at each checkpoint, out of",
 		names: {

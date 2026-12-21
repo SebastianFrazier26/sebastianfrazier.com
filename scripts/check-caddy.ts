@@ -218,10 +218,19 @@ try {
 		});
 	}
 
-	// Outside the SPA routes and the blog, a missing file is a bare 404. Error
-	// responses go through handle_errors, which must repeat the header set.
-	await expectPage("/resume", { status: 404, lacks: ["<html"] });
+	// Any other missing page is a real 404 with the shell as its body, which
+	// renders the site's not-found page. A missing asset or world file stays
+	// a bare 404. Error responses go through handle_errors, which must repeat
+	// the header set.
+	for (const path of ["/resume", "/no/such/page/", "/gone.html"]) {
+		await expectPage(path, {
+			status: 404,
+			contains: [SHELL_TITLE, 'id="root"'],
+			lacks: ['rel="canonical"'],
+		});
+	}
 	await expectPage("/no-such-file.js", { status: 404, lacks: ["<html"] });
+	await expectPage("/og/nope.png", { status: 404, lacks: ["<html"] });
 	await expectPage("/assets/nope-AAAAAAAA.js", { status: 404 });
 	await expectPage("/worlds/nope/world.json", { status: 404 });
 } finally {

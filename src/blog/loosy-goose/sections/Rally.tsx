@@ -228,6 +228,9 @@ export function Rally(): React.ReactElement {
 				</Stats>
 			</div>
 			<div className="lg-wrap">
+				<p className="lg-note">
+					{`${COPY.rally.endsNote} ${COPY.rally.names.freeze} ${acc(OPEN_WEIGHT.overall.freeze)}, ${COPY.rally.names.qthresh} ${acc(OPEN_WEIGHT.overall.qthresh)}.`}
+				</p>
 				<DataTable
 					summary="The numbers in this rally"
 					head={["Policy", "50%", "75%", "100%", "Overall", "Context per turn"]}

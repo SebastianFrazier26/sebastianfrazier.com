@@ -4,7 +4,8 @@ export type Route =
 	| { page: "map" }
 	/** `world` is the raw `?world=` value; validated against the shelf once it has loaded. */
 	| { page: "play"; world: string | null }
-	| { page: "blog"; route: BlogRoute };
+	| { page: "blog"; route: BlogRoute }
+	| { page: "notFound" };
 
 export function parseRoute(pathname: string, search: string): Route {
 	const blog = parseBlogRoute(pathname);
@@ -12,5 +13,6 @@ export function parseRoute(pathname: string, search: string): Route {
 	if (pathname.replace(/\/$/, "") === "/play") {
 		return { page: "play", world: new URLSearchParams(search).get("world") };
 	}
-	return { page: "map" };
+	if (pathname === "/" || pathname === "/index.html") return { page: "map" };
+	return { page: "notFound" };
 }
