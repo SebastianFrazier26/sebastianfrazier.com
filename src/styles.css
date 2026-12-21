@@ -273,3 +273,48 @@ a {
 	padding: 2rem;
 	color: var(--muted);
 }
+.game-help-touch {
+	display: none;
+}
+/* A phone or tablet with no mouse gets the tap version of the help line. */
+@media (hover: none) and (pointer: coarse) {
+	.game-help-keys {
+		display: none;
+	}
+	.game-help-touch {
+		display: inline;
+	}
+}
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.not-found-frame {
+	max-width: 32rem;
+	margin: 0 auto;
+}
+.not-found-scene {
+	display: flex;
+	justify-content: center;
+	padding: 2.5rem 1rem 1.5rem;
+	background-color: #6cbd47;
+	background-image: radial-gradient(#5aa63c 1.2px, transparent 1.4px);
+	background-size: 14px 14px;
+}
+.not-found-scene img {
+	max-width: 40%;
+	height: auto;
+	image-rendering: pixelated;
+}
+.not-found-home {
+	margin: 2rem 0 0;
+	text-align: center;
+}

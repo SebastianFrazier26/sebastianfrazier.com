@@ -65,6 +65,35 @@ export function resolveWorld(
 	return projects.find((p) => p.slug === param) ?? null;
 }
 
+/**
+ * The project whose world the engine has loaded, from the store's
+ * activeWorldBase (the world.json's directory, as the engine resolved it, so
+ * compared by suffix).
+ */
+export function projectAtBase(
+	base: string | null,
+	projects: readonly MapProject[],
+): MapProject | null {
+	if (!base) return null;
+	return (
+		projects.find((p) =>
+			base.endsWith(p.worldUrl.slice(0, p.worldUrl.lastIndexOf("/") + 1)),
+		) ?? null
+	);
+}
+
+export const SITE_NAME = "Sebastian Frazier";
+
+export function pageTitle(page?: string): string {
+	return page ? `${page} · ${SITE_NAME}` : SITE_NAME;
+}
+
+/** Worlds with a write-up on the blog: project id to post slug. */
+export const WORLD_POSTS: Readonly<Record<string, string>> = {
+	fansent: "fan-sentiment",
+	"loosy-goose": "loosy-goose",
+};
+
 export function playPath(slug?: string): string {
 	return slug ? `/play?world=${encodeURIComponent(slug)}` : "/play";
 }

@@ -45,6 +45,10 @@
 				{
 					"label": "Source on GitHub",
 					"url": "https://github.com/SebastianFrazier26/mlb-fan-sentiment"
+				},
+				{
+					"label": "The write-up on the blog",
+					"url": "https://sebastianfrazier.com/blog/fan-sentiment/"
 				}
 			],
 			"excludes": ["data/"],
@@ -86,6 +90,10 @@
 				{
 					"label": "Source on GitHub",
 					"url": "https://github.com/SebastianFrazier26/loosy-goose"
+				},
+				{
+					"label": "The write-up on the blog",
+					"url": "https://sebastianfrazier.com/blog/loosy-goose/"
 				}
 			],
 			"excludes": ["data/", "experiments/output/"],

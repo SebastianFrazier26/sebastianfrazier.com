@@ -1,12 +1,17 @@
 import { describe, expect, it } from "vitest";
+import { loadProjects } from "../scripts/lib/projects.ts";
+import { blog } from "../src/blog/posts.ts";
 import {
 	decorSlots,
 	layoutMarkers,
 	type MapProject,
 	mapMarkers,
+	pageTitle,
 	parseShelfProjects,
 	playPath,
+	projectAtBase,
 	resolveWorld,
+	WORLD_POSTS,
 } from "../src/mapData.ts";
 
 const world = (id: string, extra: Record<string, unknown> = {}) => ({
@@ -172,5 +177,56 @@ describe("mapMarkers", () => {
 	// shelf lists nothing.
 	it("still shows the blog with no projects", () => {
 		expect(mapMarkers([]).map((marker) => marker.key)).toEqual(["blog"]);
+	});
+});
+
+describe("the world pages", () => {
+	const projects = [
+		{
+			slug: "loosy-goose",
+			name: "loosy-goose",
+			description: "",
+			order: 1,
+			worldUrl: "/worlds/loosy-goose/world.json",
+			shelfIndex: 0,
+		},
+		{
+			slug: "goose",
+			name: "goose",
+			description: "",
+			order: 2,
+			worldUrl: "/worlds/goose/world.json",
+			shelfIndex: 1,
+		},
+	];
+
+	it("find the project the engine has loaded, relative or absolute", () => {
+		expect(projectAtBase("/worlds/loosy-goose/", projects)?.slug).toBe(
+			"loosy-goose",
+		);
+		expect(
+			projectAtBase("https://sebastianfrazier.com/worlds/goose/", projects)
+				?.slug,
+		).toBe("goose");
+		expect(projectAtBase("/worlds/other/", projects)).toBeNull();
+		expect(projectAtBase(null, projects)).toBeNull();
+	});
+
+	it("name the project in the tab title", () => {
+		expect(pageTitle("loosy-goose")).toBe("loosy-goose · Sebastian Frazier");
+		expect(pageTitle()).toBe("Sebastian Frazier");
+	});
+
+	it("link only real projects to real posts, and the shelf card links too", async () => {
+		const config = await loadProjects();
+		const slugs = [...blog.posts, ...blog.drafts].map((p) => p.slug);
+		for (const [id, post] of Object.entries(WORLD_POSTS)) {
+			const project = config.projects.find((p) => p.id === id);
+			expect(project, id).toBeDefined();
+			expect(slugs).toContain(post);
+			expect(project?.links.map((l) => l.url)).toContain(
+				`${blog.siteUrl}/blog/${post}/`,
+			);
+		}
 	});
 });
