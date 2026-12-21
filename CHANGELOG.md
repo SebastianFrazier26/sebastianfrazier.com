@@ -10,8 +10,9 @@
 - Link previews: the home page, the blog index and each post now have a 1200x630 pixel-art card
   (`/og/*.png`) and full Open Graph and Twitter card tags (title, description, image, its size and
   alt text). The home page had no preview tags before. The cards share the landing map's frame,
-  palette and pixel font, are drawn by `pnpm render:cards` and committed. Home and blog show the
-  map's cabins; each post shows its own art instead: the honking goose on its pong court for
+  palette and pixel font, are drawn by `pnpm render:cards` and committed. Home shows the map's
+  cabins; the blog index shows both posts' art side by side, so it cannot pass for the home card;
+  each post shows its own art: the honking goose on its pong court for
   loosy-goose, the batter and fielder for the fan-sentiment post. The home card's second line is
   "Projects, as walkable pixel-art worlds.", so the name is not said twice.
 - `robots.txt`: allows crawling and points at the blog's sitemap.

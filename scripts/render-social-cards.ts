@@ -64,6 +64,9 @@ const art = {
 	shrub: await sprite("scenery_berry_shrub_soft"),
 	mushroom: await sprite("scenery_mushroom_soft"),
 	well: await sprite("prop_well_soft"),
+	sign: await sprite("prop_seyn_sign_soft"),
+	lamp: await sprite("prop_lamp_post_soft"),
+	bench: await sprite("prop_bench_soft"),
 };
 
 const pixelFont = await readFile(
@@ -116,6 +119,71 @@ function paths(
 		.join("");
 }
 
+const GOOSE_FILL: Record<string, string> = {
+	o: "#081a21",
+	w: "#fbfaf6",
+	g: "#d9dcdc",
+	p: "#f4b4a4",
+	e: "#081a21",
+	b: "#f39a3a",
+	f: "#d9761b",
+};
+
+/** The post's goose, feet at the origin; honking draws its HONK bubble. */
+function gooseFigure(px: number, honk: boolean): string {
+	const frame = gridPaths(
+		GOOSE_FRAMES[honk ? "honk" : "idle"],
+		px,
+		-GOOSE_OX * px,
+		-GOOSE_ROWS * px,
+	);
+	const bubble = honk
+		? `<rect x="${11 * px}" y="${-18 * px}" width="${px}" height="${3 * px}" fill="#f39a3a"/>
+		<rect x="${13 * px}" y="${-19 * px}" width="${px}" height="${5 * px}" fill="#f39a3a"/>
+		<text x="${15 * px}" y="${-15 * px}" font-size="${px * 4}" fill="#f39a3a" font-family="Pixel">HONK</text>`
+		: "";
+	return `${paths(frame, GOOSE_KEYS, GOOSE_FILL)}${bubble}`;
+}
+
+const CHALK = "#f6f3e7";
+const CLAY = "#b9553a";
+const DEEP = "#153f2a";
+const PLAYER_COMMON: Record<string, string> = {
+	o: "#0b1f15",
+	e: "#0b1f15",
+	s: "#edc19a",
+	h: "#6b4327",
+	p: CHALK,
+	b: DEEP,
+	k: DEEP,
+	g: DEEP,
+	w: "#d9b382",
+	l: "#7a4e2c",
+	d: "#4f2f19",
+};
+function team(
+	cap: string,
+	jersey: string,
+	trim: string,
+	sock: string,
+): Record<string, string> {
+	return {
+		...PLAYER_COMMON,
+		c: cap,
+		j: jersey,
+		t: trim,
+		q: sock,
+		x: `color-mix(in srgb, ${cap}, white 38%)`,
+	};
+}
+const HOME = team(CLAY, CLAY, CHALK, DEEP);
+const AWAY = team(DEEP, CHALK, CLAY, CLAY);
+
+/** The post's red batter in one swing frame, feet at the origin, figure units. */
+function batterFigure(frame: number): string {
+	return `${paths(BATTER_SPRITE.body, PAINT_ORDER, HOME)}${paths(BATTER_SPRITE.frames[frame] ?? {}, PAINT_ORDER, HOME)}`;
+}
+
 /** The loosy-goose post's opener court, mid-rally, its goose honking. */
 function gooseScene(w: number, h: number): string {
 	const court = "#0d2630";
@@ -152,21 +220,6 @@ function gooseScene(w: number, h: number): string {
 	);
 	const rightY = paddleFollow(by + ball / 2, half, top, bottom);
 	const px = 8;
-	const goose = gridPaths(
-		GOOSE_FRAMES.honk,
-		px,
-		-GOOSE_OX * px,
-		-GOOSE_ROWS * px,
-	);
-	const gooseFill: Record<string, string> = {
-		o: "#081a21",
-		w: "#fbfaf6",
-		g: "#d9dcdc",
-		p: "#f4b4a4",
-		e: "#081a21",
-		b: "#f39a3a",
-		f: "#d9761b",
-	};
 	const gx = Math.round(w / 2 - 4 * px);
 	return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" shape-rendering="crispEdges">
 	<rect width="${w}" height="${h}" fill="${court}"/>
@@ -176,56 +229,25 @@ function gooseScene(w: number, h: number): string {
 	<rect x="${leftX}" y="${Math.round(leftY - half)}" width="${paddleW}" height="${half * 2}" fill="#f39a3a"/>
 	<rect x="${rightX}" y="${Math.round(rightY - half)}" width="${paddleW}" height="${half * 2}" fill="#a9d3e6"/>
 	<rect x="${bx}" y="${by}" width="${ball}" height="${ball}" fill="${line}"/>
-	<g transform="translate(${gx} ${bottom + 2})">
-		${paths(goose, GOOSE_KEYS, gooseFill)}
-		<rect x="${11 * px}" y="${-18 * px}" width="${px}" height="${3 * px}" fill="#f39a3a"/>
-		<rect x="${13 * px}" y="${-19 * px}" width="${px}" height="${5 * px}" fill="#f39a3a"/>
-		<text x="${15 * px}" y="${-15 * px}" font-size="32" fill="#f39a3a" font-family="Pixel">HONK</text>
-	</g>
+	<g transform="translate(${gx} ${bottom + 2})">${gooseFigure(px, true)}</g>
 </svg>`;
 }
 
 /** The fan-sentiment post's arcade batter at contact, the ball out to a fielder. */
 function batterScene(w: number, h: number): string {
-	const chalk = "#f6f3e7";
-	const clay = "#b9553a";
-	const deep = "#153f2a";
-	const common: Record<string, string> = {
-		o: "#0b1f15",
-		e: "#0b1f15",
-		s: "#edc19a",
-		h: "#6b4327",
-		p: chalk,
-		b: deep,
-		k: deep,
-		g: deep,
-		w: "#d9b382",
-		l: "#7a4e2c",
-		d: "#4f2f19",
-	};
-	const team = (cap: string, jersey: string, trim: string, sock: string) => ({
-		...common,
-		c: cap,
-		j: jersey,
-		t: trim,
-		q: sock,
-		x: `color-mix(in srgb, ${cap}, white 38%)`,
-	});
+	const chalk = CHALK;
+	const clay = CLAY;
 	const scale = 2;
 	const ground = h - 44;
 	const batterX = Math.round(w * 0.2);
 	const fielderX = Math.round(w * 0.84);
 	const contact = SWING_POSES.length - 1;
-	const batter = `<g transform="translate(${batterX} ${ground}) scale(${scale})">${paths(
-		BATTER_SPRITE.body,
-		PAINT_ORDER,
-		team(clay, clay, chalk, deep),
-	)}${paths(BATTER_SPRITE.frames[contact] ?? {}, PAINT_ORDER, team(clay, clay, chalk, deep))}</g>`;
+	const batter = `<g transform="translate(${batterX} ${ground}) scale(${scale})">${batterFigure(contact)}</g>`;
 	const fielder = `<g transform="translate(${fielderX} ${ground}) scale(${scale})">${paths(
 		FIELDER_SPRITE.body,
 		PAINT_ORDER,
-		team(deep, chalk, clay, clay),
-	)}${paths(FIELDER_SPRITE.frames.catch, PAINT_ORDER, team(deep, chalk, clay, clay))}</g>`;
+		AWAY,
+	)}${paths(FIELDER_SPRITE.frames.catch, PAINT_ORDER, AWAY)}</g>`;
 	const tip = batTip(SWING_POSES[contact] as (typeof SWING_POSES)[number]);
 	const from: Point = [batterX + tip[0] * scale, ground + tip[1] * scale];
 	const to: Point = [
@@ -263,7 +285,58 @@ function batterScene(w: number, h: number): string {
 </svg>`;
 }
 
-const POST_SCENES: Record<string, (w: number, h: number) => string> = {
+/** Both posts side by side: the goose's court beside the batter's field. */
+function splitScene(w: number, h: number): string {
+	const gap = 14;
+	const half = Math.floor((w - gap) / 2);
+	const at = (x: number, svg: string): string =>
+		svg.replace("<svg ", `<svg x="${x}" y="0" `);
+	return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+	${at(0, gooseScene(half, h))}
+	<rect x="${half}" width="${w - 2 * half}" height="${h}" fill="#322214"/>
+	<rect x="${half + 4}" width="${w - 2 * half - 8}" height="${h}" fill="#8c461f"/>
+	${at(w - half, batterScene(half, h))}
+</svg>`;
+}
+
+/** The map's meadow with a signboard, the goose and the batter come to read it. */
+function boardScene(w: number, h: number): string {
+	const ground = Math.round(h * 0.9);
+	const signW = 150;
+	const signH = Math.round((signW * 512) / 384);
+	const px = 5;
+	const scale = 1.6;
+	// [sprite, centre x as a share of the width, width, native height / width]
+	const props: [string, number, number, number][] = [
+		[art.lamp, 0.12, 44, 136 / 52],
+		[art.bench, 0.86, 112, 76 / 112],
+		[art.flowers, 0.3, 70, 1],
+		[art.flowers, 0.68, 70, 1],
+		[art.mushroom, 0.95, 26, 1],
+	];
+	const placed = props
+		.map(([src, x, pw, ratio]) => {
+			const ph = Math.round(pw * ratio);
+			return `<image href="${src}" x="${Math.round(w * x - pw / 2)}" y="${ground - ph}" width="${pw}" height="${ph}"/>`;
+		})
+		.join("");
+	return `<div class="sky"><div class="hills"></div></div>
+	<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+	${placed}
+	<image href="${art.sign}" x="${Math.round(w / 2 - signW / 2)}" y="${ground - signH}" width="${signW}" height="${signH}"/>
+	<g shape-rendering="crispEdges">
+		<g transform="translate(${Math.round(w / 2 - signW / 2 - 70)} ${ground})">${gooseFigure(px, false)}</g>
+		<g transform="translate(${Math.round(w / 2 + signW / 2 + 60)} ${ground}) scale(${-scale} ${scale})">${batterFigure(0)}</g>
+	</g>
+</svg>`;
+}
+
+/** The blog index's card: pick one; the other stays a one-word swap. */
+const BLOG_SCENES = { split: splitScene, board: boardScene } as const;
+const BLOG_SCENE: keyof typeof BLOG_SCENES = "split";
+
+const SCENES: Record<string, (w: number, h: number) => string> = {
+	blog: BLOG_SCENES[BLOG_SCENE],
 	"loosy-goose": gooseScene,
 	"fan-sentiment": batterScene,
 };
@@ -313,7 +386,7 @@ svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 	<h1>${escapeHtml(card.heading)}</h1>
 	<p class="line">${escapeHtml(card.line)}</p>
 </div>
-<div class="frame"><div class="world">${POST_SCENES[card.id] ? "" : MAP_SCENE}</div></div>
+<div class="frame"><div class="world">${SCENES[card.id] ? "" : MAP_SCENE}</div></div>
 </body></html>`;
 }
 
@@ -330,10 +403,8 @@ try {
 	});
 	const slugs = new Set([...blog.posts, ...blog.drafts].map((p) => p.slug));
 	for (const card of siteCards(blog)) {
-		if (slugs.has(card.id) && !POST_SCENES[card.id]) {
-			throw new Error(
-				`no card scene for post ${card.id}: add one to POST_SCENES`,
-			);
+		if (slugs.has(card.id) && !SCENES[card.id]) {
+			throw new Error(`no card scene for post ${card.id}: add one to SCENES`);
 		}
 		await tab.setContent(page(card), { waitUntil: "load" });
 		await tab.evaluate(async () => {
@@ -348,7 +419,7 @@ try {
 				h1.style.fontSize = `${size}px`;
 			}
 		});
-		const scene = POST_SCENES[card.id];
+		const scene = SCENES[card.id];
 		if (scene) {
 			// Drawn at the frame's measured size, after the title settles, so
 			// the sprites land on whole pixels instead of being stretched.

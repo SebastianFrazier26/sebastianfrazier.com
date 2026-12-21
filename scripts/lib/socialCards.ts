@@ -19,6 +19,15 @@ export const HOME_CARD_LINE = "Projects, as walkable pixel-art worlds.";
 const MAP_ALT = "a pixel-art map of cabins along a dirt road";
 
 /**
+ * The blog index's card: both posts' art side by side, so it cannot pass for
+ * the home card's map. Matches BLOG_SCENE "split" in
+ * scripts/render-social-cards.ts; the "board" scene would read "the goose and
+ * the batter reading a signboard in the map's meadow".
+ */
+export const BLOG_ART_ALT =
+	"the loosy-goose post's goose honking on its pong court beside the fan-sentiment post's batter and fielder on a ball field";
+
+/**
  * What each post's card shows, drawn from that post's own sprites by
  * scripts/render-social-cards.ts. A post missing here fails
  * tests/socialCards.test.ts rather than falling back to the map.
@@ -58,7 +67,7 @@ export function siteCards(blog: BlogData): Card[] {
 			kicker: name,
 			heading: "Blog",
 			line: blog.description,
-			alt: `${name}'s blog, over ${MAP_ALT}.`,
+			alt: `${name}'s blog: ${BLOG_ART_ALT}.`,
 		},
 		...[...blog.posts, ...blog.drafts].map((post) => ({
 			id: post.slug,

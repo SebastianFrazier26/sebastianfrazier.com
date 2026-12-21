@@ -2,6 +2,7 @@ import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
 	addHeadTags,
+	BLOG_ART_ALT,
 	CARD_HEIGHT,
 	CARD_WIDTH,
 	cardPath,
@@ -56,6 +57,16 @@ describe("the social cards", () => {
 			const card = cards.find((c) => c.id === post.slug);
 			expect(card?.alt).toContain(POST_ART_ALT[post.slug]);
 		}
+	});
+
+	it("give the blog index its own art, not the home card's map", () => {
+		const home = cards.find((c) => c.id === "home");
+		const index = cards.find((c) => c.id === "blog");
+		expect(index?.alt).toContain(BLOG_ART_ALT);
+		expect(index?.alt).not.toContain("cabins");
+		const png = (id: string) =>
+			readFileSync(new URL(cardPath(id).slice(1), publicDir));
+		expect(png("blog").equals(png(home?.id ?? "home"))).toBe(false);
 	});
 
 	it("don't repeat the name on the home card", () => {
