@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21 (deploys run the dependency audit)
+
+- Every deploy (push, manual and scheduled) now runs `pnpm audit --audit-level=high`, the same
+  check CI runs on pull requests, and stops before building if it fails. Before, the scheduled
+  deploy skipped it and kept shipping while `main`'s own audit was failing. Nothing on the site
+  changes.
+
 ## 2026-11-23 (font licences ship with the fonts)
 
 - Every font the blog posts self-host now ships its OFL licence: the build copies the licence
