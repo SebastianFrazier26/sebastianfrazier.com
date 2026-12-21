@@ -13,6 +13,7 @@
 		"build:worlds": "node scripts/build-worlds.ts",
 		"build:fixture": "node scripts/build-worlds.ts --fixture",
 		"build:assets": "node scripts/copy-engine-assets.ts",
+		"render:cards": "pnpm build:assets && node scripts/render-social-cards.ts",
 		"build": "pnpm build:assets && tsc --noEmit -p tsconfig.json && vite build && node scripts/build-blog.ts",
 		"preview": "vite preview",
 		"upstream-changed": "node scripts/upstream-changed.ts",

@@ -1,5 +1,6 @@
+import { formatDay } from "@cabn/blog";
 import { expect, test } from "@playwright/test";
-import { blog } from "../src/blog/posts.ts";
+import { blog, blogIndexTitle } from "../src/blog/posts.ts";
 
 // One cheap pass over what only a real browser can show: the blog works under
 // the site's actual CSP, and its pages stay free of the game engine's chunks.
@@ -30,7 +31,10 @@ test("map to blog to post, with no CSP violations and no engine chunk", async ({
 		});
 	});
 
-	await page.goto("/");
+	const home = await page.goto("/");
+	expect((await home?.text()) ?? "").toContain(
+		`<meta property="og:image" content="${blog.siteUrl}/og/home.png" />`,
+	);
 	const cabin = page.locator(".map-marker", { hasText: "Blog" });
 	await expect(cabin).toHaveAttribute("href", "/blog/");
 	expect(scripts.filter((path) => /BlogPage/.test(path))).toEqual([]);
@@ -38,6 +42,7 @@ test("map to blog to post, with no CSP violations and no engine chunk", async ({
 	await cabin.click();
 	await expect(page).toHaveURL(/\/blog\/$/);
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(blog.title);
+	await expect(page).toHaveTitle(blogIndexTitle);
 	for (const post of blog.posts) {
 		await expect(page.getByRole("link", { name: post.title })).toBeVisible();
 	}
@@ -52,6 +57,9 @@ test("map to blog to post, with no CSP violations and no engine chunk", async ({
 	const html = (await response?.text()) ?? "";
 	expect(html).toContain(`<title>${post.title} · ${blog.title}</title>`);
 	expect(html).toContain('property="og:title"');
+	expect(html).toContain(
+		`<meta property="og:image" content="${blog.siteUrl}/og/${post.slug}.png" />`,
+	);
 	await expect(page).toHaveTitle(`${post.title} · ${blog.title}`);
 	// A bare post brings its own markup, so only the standard frame is asserted.
 	if (post.layout === "standard") {
@@ -59,6 +67,20 @@ test("map to blog to post, with no CSP violations and no engine chunk", async ({
 		await expect(page.locator(".cabn-blog-body")).not.toBeEmpty();
 	}
 	await page.waitForLoadState("networkidle");
+
+	// A bare post has no blog frame, so it carries its own way back and date.
+	for (const each of blog.posts) {
+		await page.goto(`/blog/${each.slug}/`);
+		await expect(
+			page.locator(`time[datetime="${each.date}"]`).first(),
+		).toHaveText(formatDay(each.date));
+		const back = page.getByRole("link", { name: "← Blog" });
+		await expect(back).toHaveCount(2);
+		await expect(back.first()).toHaveAttribute("href", "/blog/");
+	}
+	await page.getByRole("link", { name: "← Blog" }).last().click();
+	await expect(page).toHaveURL(/\/blog\/$/);
+	await expect(page).toHaveTitle(blogIndexTitle);
 
 	await page.goto("/blog/no-such-post/");
 	await expect(page.locator(".cabn-blog-missing")).toBeVisible();

@@ -746,6 +746,38 @@
 	font-size: 0.9rem;
 	color: var(--fs-chalk-dim);
 }
+
+/* The way back to the blog and the publish date (src/blog/PostNav.tsx): the
+   "bare" layout gives the post no frame, so it carries them itself. */
+.post-fan-sentiment .op-meta,
+.post-fan-sentiment .bx-back {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.4rem 1.5rem;
+	font-family: var(--fs-score);
+	font-size: 0.95rem;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--fs-chalk-dim);
+}
+.post-fan-sentiment .op-meta {
+	position: relative;
+	margin: 0 0 1.5rem;
+}
+.post-fan-sentiment .bx-back {
+	margin: 2.5rem 0 0;
+}
+.post-fan-sentiment .op-meta a,
+.post-fan-sentiment .bx-back a {
+	color: var(--fs-chalk);
+	text-decoration-thickness: 2px;
+}
+.post-fan-sentiment .op-meta a:focus-visible,
+.post-fan-sentiment .bx-back a:focus-visible {
+	outline: 3px solid var(--fs-bulb);
+	outline-offset: 4px;
+}
 @media (max-width: 599px) {
 	.post-fan-sentiment .qn-label {
 		font-size: 13px;

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-21 (blog: a way back, publish dates, link-preview cards)
+
+- Each blog post now has a "← Blog" link at the top, beside its publish date, and again at the
+  end, so a post opened from a shared link is no longer a dead end. Both are ordinary links
+  (keyboard-focusable, with a focus ring) styled in each post's own look.
+- Each post shows its publish date (from the post list) under the link at the top.
+- The blog index's browser tab now reads "Blog · Sebastian Frazier" instead of the bare name.
+- Link previews: the home page, the blog index and each post now have a 1200x630 pixel-art card
+  (`/og/*.png`) and full Open Graph and Twitter card tags (title, description, image, its size and
+  alt text). The home page had no preview tags before. The cards are drawn from the landing map's
+  own sprites, palette and pixel font by `pnpm render:cards` and committed.
+- `robots.txt`: allows crawling and points at the blog's sitemap.
+
 ## 2026-11-23 (font licences ship with the fonts)
 
 - Every font the blog posts self-host now ships its OFL licence: the build copies the licence
