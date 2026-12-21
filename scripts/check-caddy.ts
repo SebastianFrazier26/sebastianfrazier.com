@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { headerCsp, loadEmbedOrigins } from "../csp-policy.ts";
-import { blog } from "../src/blog/posts.ts";
+import { blog, blogIndexTitle } from "../src/blog/posts.ts";
 import { renderCaddyfile } from "./render-caddyfile.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -153,7 +153,7 @@ try {
 		throw new Error(`Caddy did not answer:\n${docker(["logs", container])}`);
 	}
 
-	const blogTitle = `<title>${blog.title}</title>`;
+	const blogTitle = `<title>${blogIndexTitle}</title>`;
 	const base = blog.basePath;
 
 	await expectPage("/", { contains: [SHELL_TITLE, 'id="root"'] });

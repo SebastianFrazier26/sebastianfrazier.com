@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { BackToBlog, Published } from "../../PostNav.tsx";
 import { COPY } from "../copy.ts";
 import { driver, gsap, useScrub } from "../kit/motion.ts";
 import { Goose, poseGoose, SectionHead } from "../kit/Parts.tsx";
@@ -95,6 +96,10 @@ export function Opener(): React.ReactElement {
 	return (
 		<header className="lg-section op" ref={root}>
 			<div className="lg-wrap">
+				<p className="op-meta">
+					<BackToBlog className="op-back" />
+					<Published slug="loosy-goose" />
+				</p>
 				<SectionHead
 					id="op-title"
 					level={1}

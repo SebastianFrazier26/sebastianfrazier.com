@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { BackToBlog, Published } from "../../PostNav.tsx";
 import { COPY } from "../copy.ts";
 import { BATTER, Batter, Fielder, Flight, swingTo } from "../kit/Figures.tsx";
 import {
@@ -104,6 +105,10 @@ export function Opener(): React.ReactElement {
 				<Stadium width={width} height={PARK} />
 			</div>
 			<div className="fk-wrap op-wrap">
+				<p className="op-meta">
+					<BackToBlog className="op-back" />
+					<Published slug="fan-sentiment" />
+				</p>
 				<SectionHead
 					id="op-title"
 					level={1}

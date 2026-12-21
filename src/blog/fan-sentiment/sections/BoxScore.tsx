@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { BackToBlog } from "../../PostNav.tsx";
 import { COPY } from "../copy.ts";
 import { countUp, gsap, useReveal } from "../kit/motion.ts";
 import { Stat } from "../kit/Scorebug.tsx";
@@ -69,6 +70,9 @@ export function BoxScore({
 				</p>
 				<p className="bx-small">
 					Aggregate results only. No comment text is shown or stored here.
+				</p>
+				<p className="bx-back">
+					<BackToBlog />
 				</p>
 			</div>
 		</section>

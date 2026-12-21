@@ -17,6 +17,7 @@ export const blog = createBlog({
 				"When a fanbase is upbeat about a player one week, does he play better the next?",
 			// The post paints its own full-width field, so it takes the whole page.
 			layout: "bare",
+			image: "/og/fan-sentiment.png",
 			load: () => import("./fan-sentiment/FanSentimentPost.tsx"),
 		}),
 		definePost({
@@ -26,7 +27,12 @@ export const blog = createBlog({
 			summary:
 				"Compressing AI agent sessions like JPEG compresses photos: where a frontier summary still wins, and where the goose does.",
 			layout: "bare",
+			image: "/og/loosy-goose.png",
 			load: () => import("./loosy-goose/LoosyGoosePost.tsx"),
 		}),
 	],
 });
+
+// `blog.title` is also the site name in every post's title, link preview and
+// the feed, so only the index's own title gains the "Blog" prefix.
+export const blogIndexTitle = `Blog · ${blog.title}`;

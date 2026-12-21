@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { BackToBlog } from "../../PostNav.tsx";
 import { COPY } from "../copy.ts";
 import { DEMO, OPEN_WEIGHT, REPO, SET_D } from "../data.ts";
 import { acc } from "../format.ts";
@@ -157,6 +158,9 @@ export function Final(): React.ReactElement {
 				<p className="fn-links">
 					<a href={REPO}>{COPY.final.links.repo} →</a>
 					<a href={DEMO}>{COPY.final.links.demo} →</a>
+				</p>
+				<p className="fn-back">
+					<BackToBlog />
 				</p>
 			</div>
 		</section>
