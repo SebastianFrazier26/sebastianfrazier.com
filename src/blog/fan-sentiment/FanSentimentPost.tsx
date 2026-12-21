@@ -19,11 +19,12 @@ import "./theme.css";
 /**
  * The post: its sections in story order under one root class. This is the
  * folder's default export, the shape the blog's post list loads lazily.
+ * The root is <main> because the "bare" layout renders no landmark of its own.
  */
 export default function FanSentimentPost(): React.ReactElement {
 	const league = leagueData(snapshot);
 	return (
-		<article className="post-fan-sentiment">
+		<main className="post-fan-sentiment">
 			<Opener />
 			<Question />
 			<FirstInning rows={firstInningRows(snapshot)} />
@@ -35,6 +36,6 @@ export default function FanSentimentPost(): React.ReactElement {
 				after={FACTS.correctedNullCentre}
 			/>
 			<BoxScore result={snapshot.confirmatory} league={league} />
-		</article>
+		</main>
 	);
 }
