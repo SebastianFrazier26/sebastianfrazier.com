@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 (deploys run the dependency audit)
+
+- Every deploy (push, manual and scheduled) now runs `pnpm audit --audit-level=high`, the same
+  check CI runs on pull requests, and stops before building if it fails. Before, the scheduled
+  deploy skipped it and kept shipping while `main`'s own audit was failing. Nothing on the site
+  changes.
 ## 2026-12-17 (dependency audit: tar 8, vite 8.4, @cabn/cli 0.2.3)
 
 - `pnpm audit --audit-level=high` passes again. It had started failing on advisories published
