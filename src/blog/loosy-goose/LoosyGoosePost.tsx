@@ -10,10 +10,11 @@ import "./theme.css";
 /**
  * The post: its sections in story order under one root class. This is the
  * folder's default export, the shape the blog's post list loads lazily.
+ * The root is <main> because the "bare" layout renders no landmark of its own.
  */
 export default function LoosyGoosePost(): React.ReactElement {
 	return (
-		<article className="post-loosy-goose">
+		<main className="post-loosy-goose">
 			<Opener />
 			<Serve />
 			<Paddle />
@@ -21,6 +22,6 @@ export default function LoosyGoosePost(): React.ReactElement {
 			<Home />
 			<Rally />
 			<Final />
-		</article>
+		</main>
 	);
 }

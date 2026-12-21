@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-21 (blog: chart labels that ran off the screen)
+
+- Fan-sentiment post, "Does the cheering help him hit?": on phones the second lane's label
+  ("Batting average · −0.009") ran past the right edge. It now reads "AVG · −0.009" on narrow
+  screens, as the league chart already does.
+- Loosy-goose post, "Every trick shot hit the net": between about 640 and 940px wide (tablets,
+  small laptop windows) the row labels ran off the left edge. They now stack above their lane
+  until the side column is wide enough.
+- Loosy-goose post, "Keep the rally going": the line labels ("Model summarises itself 0.529")
+  were cut off at the right edge below about 1100px wide. The chart leaves room for them.
+- Both posts now have a main landmark (their root is `<main>`), so screen readers can jump
+  straight to the content. Nothing changes visually.
 ## 2026-12-21 (deploys run the dependency audit)
 
 - Every deploy (push, manual and scheduled) now runs `pnpm audit --audit-level=high`, the same
