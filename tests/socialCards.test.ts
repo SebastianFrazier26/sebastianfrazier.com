@@ -6,8 +6,10 @@ import {
 	CARD_WIDTH,
 	cardPath,
 	cardTags,
+	HOME_CARD_LINE,
 	HOME_DESCRIPTION,
 	homeTags,
+	POST_ART_ALT,
 	siteCards,
 } from "../scripts/lib/socialCards.ts";
 import { blog } from "../src/blog/posts.ts";
@@ -46,6 +48,21 @@ describe("the social cards", () => {
 		for (const post of [...blog.posts, ...blog.drafts]) {
 			expect(post.image).toBe(cardPath(post.slug));
 		}
+	});
+
+	it("describe each post's own art, not the shared map", () => {
+		for (const post of [...blog.posts, ...blog.drafts]) {
+			expect(POST_ART_ALT[post.slug], post.slug).toBeTruthy();
+			const card = cards.find((c) => c.id === post.slug);
+			expect(card?.alt).toContain(POST_ART_ALT[post.slug]);
+		}
+	});
+
+	it("don't repeat the name on the home card", () => {
+		const home = cards.find((c) => c.id === "home");
+		expect(home?.line).toBe(HOME_CARD_LINE);
+		expect(HOME_DESCRIPTION.endsWith(HOME_CARD_LINE.slice(1))).toBe(true);
+		expect(home?.line).not.toContain(home?.heading ?? "");
 	});
 
 	it("quote the home page's description from index.html", () => {

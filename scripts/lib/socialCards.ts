@@ -1,8 +1,9 @@
 // The link-preview cards: which pages get one, the text each shows, and the
 // tags that point at it. scripts/render-social-cards.ts draws the PNGs into
 // public/og/; scripts/build-blog.ts writes the tags. Every string on a card is
-// copy the site already shows: the name, the blog's and the home page's
-// descriptions, and each post's title.
+// copy the site already shows: the name, the blog's description, the home
+// page's description without the name the heading already gives, and each
+// post's title.
 import type { BlogData } from "@cabn/blog";
 
 export const CARD_WIDTH = 1200;
@@ -11,6 +12,23 @@ export const CARD_HEIGHT = 630;
 /** The home page's meta description in index.html, word for word. */
 export const HOME_DESCRIPTION =
 	"Sebastian Frazier's projects, as walkable pixel-art worlds.";
+
+/** The home card's line: its heading is already the name. */
+export const HOME_CARD_LINE = "Projects, as walkable pixel-art worlds.";
+
+const MAP_ALT = "a pixel-art map of cabins along a dirt road";
+
+/**
+ * What each post's card shows, drawn from that post's own sprites by
+ * scripts/render-social-cards.ts. A post missing here fails
+ * tests/socialCards.test.ts rather than falling back to the map.
+ */
+export const POST_ART_ALT: Record<string, string> = {
+	"loosy-goose":
+		"a pixel goose honking at the net of a pong court as a square ball rallies past",
+	"fan-sentiment":
+		"a pixel batter in red connecting with a pitch, the ball flying out towards a fielder's raised glove",
+};
 
 export interface Card {
 	/** File name under public/og/, without `.png`. */
@@ -32,22 +50,22 @@ export function siteCards(blog: BlogData): Card[] {
 		{
 			id: "home",
 			heading: name,
-			line: HOME_DESCRIPTION,
-			alt: `${name}: a pixel-art map of cabins along a dirt road under a blue sky.`,
+			line: HOME_CARD_LINE,
+			alt: `${name}: ${MAP_ALT} under a blue sky.`,
 		},
 		{
 			id: "blog",
 			kicker: name,
 			heading: "Blog",
 			line: blog.description,
-			alt: `${name}'s blog, over a pixel-art map of cabins along a dirt road.`,
+			alt: `${name}'s blog, over ${MAP_ALT}.`,
 		},
 		...[...blog.posts, ...blog.drafts].map((post) => ({
 			id: post.slug,
 			kicker: `Blog · ${name}`,
 			heading: post.title,
 			line: post.summary,
-			alt: `"${post.title}", a post on ${name}'s blog, over a pixel-art map of cabins along a dirt road.`,
+			alt: `"${post.title}", a post on ${name}'s blog: ${POST_ART_ALT[post.slug] ?? MAP_ALT}.`,
 		})),
 	];
 }
