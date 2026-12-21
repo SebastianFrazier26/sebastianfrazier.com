@@ -40,6 +40,10 @@ export function Hitting({ rows }: { rows: SnapshotRow[] }): React.ReactElement {
 		.domain([-0.05, 0.05])
 		.range([batterX + 90 * s, width - 30]);
 	const ticks = narrow ? [-0.04, 0, 0.04] : [-0.04, -0.02, 0, 0.02, 0.04];
+	// The label sits right of the interval; on a phone "Batting average · −0.009"
+	// ran past the screen edge, so it takes the short name League uses there.
+	const short = (m: string): string =>
+		narrow && m === "AVG" ? "AVG" : (NAMES[m] ?? m);
 	const from: Point = [
 		batterX + BATTER.contact[0] * s,
 		G + BATTER.contact[1] * s,
@@ -172,7 +176,7 @@ export function Hitting({ rows }: { rows: SnapshotRow[] }): React.ReactElement {
 								x={x(r.ci_high) + 16}
 								y={G - 14}
 							>
-								{NAMES[r.metric] ?? r.metric} · {signed(r.mu_mean)}
+								{short(r.metric)} · {signed(r.mu_mean)}
 							</text>
 							<path
 								className="fk-trace"
