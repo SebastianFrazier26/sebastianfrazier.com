@@ -6,6 +6,20 @@
   check CI runs on pull requests, and stops before building if it fails. Before, the scheduled
   deploy skipped it and kept shipping while `main`'s own audit was failing. Nothing on the site
   changes.
+## 2026-12-17 (dependency audit: tar 8, vite 8.4, @cabn/cli 0.2.3)
+
+- `pnpm audit --audit-level=high` passes again. It had started failing on advisories published
+  since 2026-11-23: one critical in `vite` (GHSA-p4f5-76q4-ffq7, fixed in 8.3.7) and 22 high in
+  `tar`, nearly all fixed only in 8.0.0. Nothing visible on the site changes.
+  - `tar` 7.5.22 -> 8.1.9. Version 8 is a new API, so the tarball extract in
+    `scripts/lib/github.ts` now hands the download to `tar.extract({ input })` instead of piping
+    into `tar.x()`. Same rules as before: files and directories only, excludes never written, the
+    same three caps. The extract is split out as `extractTarball` and has its first tests
+    (`tests/github.test.ts`).
+  - `vite` 8.3.5 -> 8.4.4, `@cabn/cli` 0.2.2 -> 0.2.3 (its esbuild 0.28 release).
+  - One low advisory remains (esbuild 0.27.7, pulled in by vite itself; GHSA-g7r4-m6w7-qqqr).
+- The `@cabn/blog@0.1.0` release-age exclusion is gone from `pnpm-workspace.yaml`; the version is
+  long past the window.
 
 ## 2026-11-23 (font licences ship with the fonts)
 
