@@ -7,7 +7,7 @@
 	"engines": {
 		"node": ">=22.18"
 	},
-	"packageManager": "pnpm@12.5.1",
+	"packageManager": "pnpm@12.10.1",
 	"scripts": {
 		"dev": "vite",
 		"build:worlds": "node scripts/build-worlds.ts",

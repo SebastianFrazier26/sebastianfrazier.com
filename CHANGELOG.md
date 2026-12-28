@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-28 (dependency audit: pnpm 12.10.1)
+
+- `pnpm audit --audit-level=high` passes again, so deploys run again: every scheduled deploy
+  since 2026-12-22 had stopped at the audit step. The new failure was a critical advisory in
+  pnpm itself (GHSA-jg5c-8mvg-5wph, a path traversal out of the global virtual store, fixed in
+  12.10.0), reached through the `packageManager` pin. `packageManager` moves from `pnpm@12.5.1`
+  to `pnpm@12.10.1`; no other dependency changes. Nothing on the site changes.
+- One low advisory remains, below the gate: esbuild's dev server on Windows
+  (GHSA-g7r4-m6w7-qqqr). It does not touch the build or the deployed site.
 ## 2026-12-21 (blog: a way back, publish dates, link-preview cards)
 
 - Each blog post now has a "← Blog" link at the top, beside its publish date, and again at the
